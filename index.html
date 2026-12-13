@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#15131c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>いお (iO) Live2D Avatar Studio</title>
+    <style>
+      :root {
+        --bg-deep: #15131c;
+        --bg-radial: #231f2e;
+        --glass: rgba(24, 21, 33, 0.82);
+        --glass-border: rgba(244, 178, 204, 0.28);
+        --accent-pink: #f48fb1;
+        --accent-cyan: #7dd3fc;
+        --accent-red: #fb7185;
+        --text-main: #f5f2f8;
+        --text-muted: #a69db3;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        background: radial-gradient(circle at 46% 36%, var(--bg-radial) 0%, var(--bg-deep) 74%);
+        color: var(--text-main);
+        font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", -apple-system, sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+        overscroll-behavior: none;
+      }
+
+      .app-shell {
+        position: relative;
+        display: flex;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Main interactive stage */
+      .stage {
+        position: relative;
+        flex: 1;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      #avatar-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        touch-action: none;
+      }
+
+      #avatar-canvas:active {
+        cursor: grabbing;
+      }
+
+      /* Top floating dark glass pill bar */
+      .top-pills {
+        position: absolute;
+        top: calc(12px + env(safe-area-inset-top));
+        left: 14px;
+        right: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        z-index: 20;
+        pointer-events: none;
+      }
+
+      .pill-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        pointer-events: auto;
+      }
+
+      .pill-spacer {
+        flex: 1;
+      }
+
+      .pill {
+        appearance: none;
+        border: 1.5px solid var(--glass-border);
+        background: var(--glass);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: #dfd6e8;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 7px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.16s ease;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .pill:hover {
+        border-color: var(--accent-pink);
+        color: #fff;
+        transform: translateY(-1px);
+      }
+
+      .pill.active {
+        background: rgba(244, 143, 177, 0.24);
+        border-color: var(--accent-pink);
+        color: #fff;
+        box-shadow: 0 0 16px rgba(244, 143, 177, 0.28);
+      }
+
+      .pill.cyan.active {
+        background: rgba(125, 211, 252, 0.2);
+        border-color: var(--accent-cyan);
+        box-shadow: 0 0 16px rgba(125, 211, 252, 0.24);
+      }
+
+      .pill.mic.active {
+        background: rgba(251, 113, 133, 0.28);
+        border-color: var(--accent-red);
+        color: #fff;
+        box-shadow: 0 0 18px rgba(251, 113, 133, 0.42);
+      }
+
+      /* Optional 9:16 Shorts bottom-right wipe guide */
+      #shorts-frame-guide {
+        display: none;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        height: 82%;
+        aspect-ratio: 9 / 16;
+        border: 2px dashed rgba(125, 211, 252, 0.65);
+        border-radius: 22px;
+        pointer-events: none;
+        box-shadow: 0 0 0 9999px rgba(8, 7, 12, 0.42);
+      }
+
+      #shorts-frame-guide.visible {
+        display: block;
+      }
+
+      #shorts-frame-guide::after {
+        content: "9:16 Shorts セーフガイド / 字幕帯";
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 16%;
+        height: 11%;
+        border: 1.5px dashed rgba(253, 224, 71, 0.75);
+        border-radius: 10px;
+        color: #fde047;
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(253, 224, 71, 0.08);
+      }
+
+      .status-bar {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: var(--glass);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 12px;
+        color: var(--text-muted);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        pointer-events: none;
+        z-index: 15;
+        max-width: calc(100% - 28px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Mobile-only quick-touch bottom dock (hidden on desktop) */
+      .mobile-dock {
+        display: none;
+      }
+
+      .drawer-backdrop {
+        display: none;
+      }
+
+      .drawer-mobile-header {
+        display: none;
+      }
+
+      /* Right Studio Control Drawer (Desktop) */
+      .drawer {
+        width: 356px;
+        height: 100%;
+        background: rgba(19, 17, 26, 0.94);
+        border-left: 1px solid rgba(255, 255, 255, 0.09);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        padding: 16px 16px 28px;
+        gap: 16px;
+        transition: width 0.2s ease, padding 0.2s ease;
+        z-index: 30;
+      }
+
+      .drawer.collapsed {
+        width: 0;
+        padding: 0;
+        overflow: hidden;
+        border-left: none;
+      }
+
+      .section {
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .section h3 {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent-pink);
+      }
+
+      .btn-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .btn-grid.vowels {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-main);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 8px 6px;
+        border-radius: 9px;
+        cursor: pointer;
+        transition: all 0.14s ease;
+      }
+
+      .btn:hover {
+        border-color: var(--accent-pink);
+        background: rgba(244, 143, 177, 0.14);
+      }
+
+      .btn.active {
+        background: rgba(244, 143, 177, 0.28);
+        border-color: var(--accent-pink);
+        color: #fff;
+      }
+
+      .btn.playing {
+        background: rgba(125, 211, 252, 0.28);
+        border-color: var(--accent-cyan);
+        color: #fff;
+        box-shadow: 0 0 12px rgba(125, 211, 252, 0.32);
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, #ec4899, #8b5cf6);
+        border: none;
+        color: #fff;
+        padding: 9px 12px;
+      }
+
+      .btn.mic-active {
+        background: linear-gradient(135deg, #f43f5e, #ec4899);
+        border: none;
+        color: #fff;
+        box-shadow: 0 0 14px rgba(244, 63, 94, 0.45);
+      }
+
+      .slider-row {
+        display: grid;
+        grid-template-columns: 92px 1fr 38px;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .slider-row span {
+        color: var(--text-muted);
+      }
+
+      .slider-row output {
+        text-align: right;
+        font-family: Consolas, monospace;
+        font-size: 11px;
+        color: #e5deee;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--accent-pink);
+      }
+
+      select {
+        width: 100%;
+        background: #14121c;
+        color: var(--text-main);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 8px;
+        padding: 7px 8px;
+        font-size: 12px;
+      }
+
+      .audio-actions {
+        display: flex;
+        gap: 6px;
+      }
+
+      .audio-actions .btn {
+        flex: 1;
+      }
+
+      .file-label {
+        display: block;
+        text-align: center;
+      }
+
+      .layer-list {
+        max-height: 210px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .layer-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 8px;
+        border-radius: 8px;
+        font-size: 12px;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+
+      .layer-row:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .layer-row.selected {
+        background: rgba(125, 211, 252, 0.14);
+        border-color: rgba(125, 211, 252, 0.45);
+      }
+
+      .layer-name {
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .layer-z {
+        font-family: Consolas, monospace;
+        font-size: 10px;
+        color: var(--text-muted);
+      }
+
+      .layer-editor {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .editor-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent-cyan);
+      }
+
+      .mini-slider {
+        display: grid;
+        grid-template-columns: 84px 1fr 40px;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .mini-slider b {
+        font-family: Consolas, monospace;
+        text-align: right;
+        color: var(--text-main);
+        font-weight: 500;
+      }
+
+      .muted-hint {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      /* ===== Mobile Responsive Layout (<= 768px) ===== */
+      @media (max-width: 768px) {
+        .top-pills {
+          top: calc(10px + env(safe-area-inset-top));
+          left: 10px;
+          right: 10px;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          pointer-events: auto;
+          padding-bottom: 4px;
+        }
+
+        .top-pills::-webkit-scrollbar {
+          display: none;
+        }
+
+        .pill-group {
+          flex-wrap: nowrap;
+          gap: 6px;
+        }
+
+        .pill-spacer {
+          display: none;
+        }
+
+        .pill {
+          font-size: 12px;
+          padding: 7px 12px;
+        }
+
+        /* Compact floating status above mobile dock */
+        .status-bar {
+          left: 10px;
+          bottom: calc(106px + env(safe-area-inset-bottom));
+          font-size: 11px;
+          padding: 4px 10px;
+          opacity: 0.88;
+        }
+
+        /* Quick-touch Tabbed Bottom Dock for 1-thumb mobile play */
+        .mobile-dock {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          padding: 12px 10px calc(12px + env(safe-area-inset-bottom));
+          background: linear-gradient(
+            180deg,
+            rgba(21, 19, 28, 0) 0%,
+            rgba(21, 19, 28, 0.88) 28%,
+            rgba(18, 16, 25, 0.97) 100%
+          );
+          z-index: 25;
+        }
+
+        .dock-tabs {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 6px;
+          padding: 3px;
+          border-radius: 12px;
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dock-tab {
+          appearance: none;
+          border: none;
+          background: transparent;
+          color: var(--text-muted);
+          font-size: 12px;
+          font-weight: 700;
+          padding: 6px 4px;
+          border-radius: 9px;
+          cursor: pointer;
+          transition: all 0.15s ease;
+        }
+
+        .dock-tab.active {
+          background: rgba(244, 143, 177, 0.28);
+          color: #fff;
+          box-shadow: 0 2px 10px rgba(244, 143, 177, 0.22);
+        }
+
+        .dock-row {
+          display: none;
+          align-items: center;
+          gap: 6px;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          padding: 1px 2px;
+        }
+
+        .dock-row.active {
+          display: flex;
+        }
+
+        .dock-row::-webkit-scrollbar {
+          display: none;
+        }
+
+        .dock-btn {
+          appearance: none;
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          background: rgba(34, 30, 48, 0.9);
+          color: #ebe4f4;
+          font-size: 12px;
+          font-weight: 600;
+          padding: 8px 13px;
+          border-radius: 999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+          cursor: pointer;
+          transition: all 0.14s ease;
+        }
+
+        .dock-btn.active {
+          background: rgba(244, 143, 177, 0.32);
+          border-color: var(--accent-pink);
+          color: #fff;
+          box-shadow: 0 0 12px rgba(244, 143, 177, 0.32);
+        }
+
+        .dock-btn.playing {
+          background: rgba(125, 211, 252, 0.32);
+          border-color: var(--accent-cyan);
+          color: #fff;
+          box-shadow: 0 0 14px rgba(125, 211, 252, 0.42);
+        }
+
+        /* Slide-up Bottom Sheet Drawer on Mobile */
+        .drawer-backdrop {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(8, 7, 13, 0.56);
+          z-index: 35;
+          opacity: 1;
+          transition: opacity 0.2s ease;
+        }
+
+        .drawer-backdrop.hidden {
+          display: none;
+          opacity: 0;
+        }
+
+        .drawer {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          width: 100%;
+          height: 66dvh;
+          max-height: 66dvh;
+          border-left: none;
+          border-top: 1.5px solid rgba(244, 178, 204, 0.35);
+          border-radius: 20px 20px 0 0;
+          padding: 12px 14px calc(24px + env(safe-area-inset-bottom));
+          z-index: 40;
+          transform: translateY(0);
+          transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+          box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.55);
+        }
+
+        .drawer.collapsed {
+          width: 100%;
+          padding: 12px 14px calc(24px + env(safe-area-inset-bottom));
+          border-top: 1.5px solid rgba(244, 178, 204, 0.35);
+          transform: translateY(105%);
+          pointer-events: none;
+        }
+
+        .drawer-mobile-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding-bottom: 6px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+          flex-shrink: 0;
+        }
+
+        .drawer-mobile-header span {
+          font-size: 13px;
+          font-weight: 700;
+          color: var(--accent-pink);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="stage">
+        <div class="top-pills">
+          <div class="pill-group">
+            <button id="avatar-io_v1" class="pill cyan active" data-avatar="io_v1">v1 ニット</button>
+            <button id="avatar-io_v2" class="pill cyan" data-avatar="io_v2">v2 グロッシー</button>
+            <button id="cam-full" class="pill">全身</button>
+            <button id="cam-bust" class="pill">バスト</button>
+            <button id="cam-face" class="pill">顔アップ</button>
+            <button id="pill-mic" class="pill mic">🎙️ マイク口パク</button>
+            <button id="btn-toggle-drawer" class="pill cyan">⚙️ 詳細パネル</button>
+          </div>
+          <div class="pill-spacer"></div>
+          <div class="pill-group">
+            <button id="pill-drag" class="pill active">ドラッグ追従</button>
+            <button id="pill-blink" class="pill active">まばたき</button>
+            <button id="pill-breath" class="pill active">呼吸</button>
+            <button id="pill-physics" class="pill active">物理揺れ</button>
+            <button id="pill-gesture" class="pill active">腕ジェスチャー</button>
+            <button id="pill-mesh" class="pill cyan">メッシュ</button>
+            <button id="pill-wipe" class="pill cyan">9:16ガイド</button>
+          </div>
+        </div>
+
+        <canvas id="avatar-canvas"></canvas>
+        <div id="shorts-frame-guide"></div>
+        <div id="studio-status" class="status-bar">起動中...</div>
+
+        <!-- Mobile Quick-Touch Tabbed Bottom Dock -->
+        <div class="mobile-dock" aria-label="クイック操作">
+          <div class="dock-tabs" role="tablist">
+            <button class="dock-tab active" data-dock-tab="expr" role="tab">😊 表情</button>
+            <button class="dock-tab" data-dock-tab="gesture" role="tab">🙌 ポーズ</button>
+            <button class="dock-tab" data-dock-tab="reaction" role="tab">✨ 反応</button>
+          </div>
+          <div class="dock-row active" data-dock-panel="expr">
+            <button class="dock-btn active" data-expr="neutral">通常</button>
+            <button class="dock-btn" data-expr="pout">😤 ぷくー</button>
+            <button class="dock-btn" data-expr="jito">😒 ジト目</button>
+            <button class="dock-btn" data-expr="teary">🥺 うるうる</button>
+            <button class="dock-btn" data-expr="shy">😳 照れ</button>
+            <button class="dock-btn" data-expr="smile">😊 笑顔</button>
+            <button class="dock-btn" data-expr="sparkle">✨ キラキラ</button>
+            <button class="dock-btn" data-expr="surprised">😮 驚き</button>
+            <button class="dock-btn" data-expr="thinking">🤔 考え中</button>
+            <button class="dock-btn" data-reset-pose="true">↺ リセット</button>
+          </div>
+          <div class="dock-row" data-dock-panel="gesture">
+            <button class="dock-btn" data-gesture="idle">リラックス</button>
+            <button class="dock-btn active" data-gesture="explain">解説</button>
+            <button class="dock-btn" data-gesture="wave">👋 手を振る</button>
+            <button class="dock-btn" data-gesture="cheer">💪 ガッツ！</button>
+            <button class="dock-btn" data-gesture="think">🤔 考え中</button>
+            <button class="dock-btn" data-gesture="point">👉 注目</button>
+            <button class="dock-btn" data-gesture="peace">✌️ ピース</button>
+            <button class="dock-btn" data-gesture="arms_crossed">😎 腕組み</button>
+            <button class="dock-btn" data-gesture="shock">⚡ びっくり</button>
+            <button class="dock-btn" data-gesture="pray">🙏 お願い</button>
+            <button class="dock-btn" data-gesture="bow">🙇 お辞儀</button>
+          </div>
+          <div class="dock-row" data-dock-panel="reaction">
+            <button class="dock-btn" data-reaction="nod">🙂 うなずき</button>
+            <button class="dock-btn" data-reaction="shake">🙅 首振り</button>
+            <button class="dock-btn" data-reaction="peek">👀 のぞき込み</button>
+            <button class="dock-btn" data-reaction="sigh">😮‍💨 ため息</button>
+            <button class="dock-btn" data-reaction="startle">⚡ びくっ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+
+      <aside id="studio-drawer" class="drawer">
+        <div class="drawer-mobile-header">
+          <span>⚙️ 詳細コントロール・リグ調整</span>
+          <button id="btn-close-drawer" class="btn">✕ 閉じる</button>
+        </div>
+
+        <div class="section">
+          <h3>表情プリセット（9種）</h3>
+          <div class="btn-grid">
+            <button class="btn active" data-expr="neutral">通常</button>
+            <button class="btn" data-expr="smile">😊 笑顔</button>
+            <button class="btn" data-expr="sparkle">✨ キラキラ</button>
+            <button class="btn" data-expr="surprised">😮 驚き</button>
+            <button class="btn" data-expr="thinking">🤔 考え中</button>
+            <button class="btn" data-expr="pout">😤 ぷくー</button>
+            <button class="btn" data-expr="jito">😒 ジト目</button>
+            <button class="btn" data-expr="teary">🥺 うるうる</button>
+            <button class="btn" data-expr="shy">😳 照れ</button>
+          </div>
+          <div class="slider-row">
+            <span>頬ぷっくり</span>
+            <input id="sl-cheekPuff" type="range" min="0" max="1" step="0.02" value="0" />
+            <output id="val-cheekPuff">0.00</output>
+          </div>
+          <button id="btn-reset-pose" class="btn" data-reset-pose="true">↺ ポーズ・表情リセット</button>
+        </div>
+
+        <div class="section">
+          <h3>単発リアクション（5種・重ねがけOK）</h3>
+          <div class="btn-grid">
+            <button class="btn" data-reaction="nod">🙂 うなずき</button>
+            <button class="btn" data-reaction="shake">🙅 首振り</button>
+            <button class="btn" data-reaction="peek">👀 のぞき込み</button>
+            <button class="btn" data-reaction="sigh">😮‍💨 ため息</button>
+            <button class="btn" data-reaction="startle">⚡ びくっ</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>腕・ジェスチャー（11種・全身連動）</h3>
+          <div class="btn-grid">
+            <button class="btn" data-gesture="idle">リラックス</button>
+            <button class="btn active" data-gesture="explain">解説トーク</button>
+            <button class="btn" data-gesture="wave">手を振る</button>
+            <button class="btn" data-gesture="cheer">ガッツ！</button>
+            <button class="btn" data-gesture="think">考え中</button>
+            <button class="btn" data-gesture="point">スライド注目</button>
+            <button class="btn" data-gesture="peace">ダブルピース</button>
+            <button class="btn" data-gesture="arms_crossed">腕組みドヤ</button>
+            <button class="btn" data-gesture="shock">びっくり！</button>
+            <button class="btn" data-gesture="pray">お願い🙏</button>
+            <button class="btn" data-gesture="bow">お辞儀</button>
+          </div>
+          <div class="slider-row">
+            <span>右肩（左）</span>
+            <input id="sl-armRShoulder" type="range" min="-14" max="26" step="1" value="0" />
+            <output id="val-armRShoulder">0.00</output>
+          </div>
+          <div class="slider-row">
+            <span>右ひじ曲げ</span>
+            <input id="sl-armRElbow" type="range" min="-24" max="24" step="1" value="0" />
+            <output id="val-armRElbow">0.00</output>
+          </div>
+          <div class="slider-row">
+            <span>左肩（右）</span>
+            <input id="sl-armLShoulder" type="range" min="-14" max="26" step="1" value="0" />
+            <output id="val-armLShoulder">0.00</output>
+          </div>
+          <div class="slider-row">
+            <span>左ひじ曲げ</span>
+            <input id="sl-armLElbow" type="range" min="-24" max="24" step="1" value="0" />
+            <output id="val-armLElbow">0.00</output>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>口パク（あいうえお & マイク / 音声）</h3>
+          <div class="btn-grid vowels">
+            <button class="btn active" data-vowel="closed">閉</button>
+            <button class="btn" data-vowel="a">あ</button>
+            <button class="btn" data-vowel="i">い</button>
+            <button class="btn" data-vowel="u">う</button>
+            <button class="btn" data-vowel="e">え</button>
+            <button class="btn" data-vowel="o">お</button>
+          </div>
+          <div class="audio-actions">
+            <button id="btn-mic-lipsync" class="btn">🎙️ マイクで口パク</button>
+            <label class="btn file-label">
+              📁 音声ファイル
+              <input id="input-local-audio" type="file" accept="audio/*" style="display: none" />
+            </label>
+          </div>
+          <div id="server-audio-box" style="display: flex; flex-direction: column; gap: 6px">
+            <select id="audio-select">
+              <option value="">読み込み中...</option>
+            </select>
+            <div class="audio-actions">
+              <button id="btn-play-audio" class="btn primary">▶ 音声口パク再生</button>
+              <button id="btn-stop-audio" class="btn">■ 停止</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>リアルタイムパラメータ</h3>
+          <div class="slider-row">
+            <span>頭 X (左右)</span>
+            <input id="sl-headX" type="range" min="-1" max="1" step="0.02" value="0" />
+            <output id="val-headX">0.00</output>
+          </div>
+          <div class="slider-row">
+            <span>頭 Y (上下)</span>
+            <input id="sl-headY" type="range" min="-1" max="1" step="0.02" value="0" />
+            <output id="val-headY">0.00</output>
+          </div>
+          <div class="slider-row">
+            <span>頭 Z (傾き)</span>
+            <input id="sl-headZ" type="range" min="-1" max="1" step="0.02" value="0" />
+            <output id="val-headZ">0.00</output>
+          </div>
+          <div class="slider-row">
+            <span>体 X / 傾き</span>
+            <input id="sl-bodyX" type="range" min="-1" max="1" step="0.02" value="0" />
+            <output id="val-bodyX">0.00</output>
+          </div>
+          <div class="slider-row">
+            <span>目の開き</span>
+            <input id="sl-eyeOpen" type="range" min="0" max="1.15" step="0.02" value="1" />
+            <output id="val-eyeOpen">1.00</output>
+          </div>
+          <div class="slider-row">
+            <span>眉の上下</span>
+            <input id="sl-browY" type="range" min="-1" max="1" step="0.05" value="0" />
+            <output id="val-browY">0.00</output>
+          </div>
+          <div class="slider-row">
+            <span>眉の角度</span>
+            <input id="sl-browAngle" type="range" min="-1" max="1" step="0.05" value="0" />
+            <output id="val-browAngle">0.00</output>
+          </div>
+          <div class="slider-row">
+            <span>口の開き</span>
+            <input id="sl-mouthOpen" type="range" min="0" max="1" step="0.02" value="0" />
+            <output id="val-mouthOpen">0.00</output>
+          </div>
+          <div class="slider-row">
+            <span>物理揺れ強度</span>
+            <input id="sl-physicsScale" type="range" min="0" max="2" step="0.05" value="1" />
+            <output id="val-physicsScale">1.00</output>
+          </div>
+          <div class="slider-row">
+            <span>ズーム</span>
+            <input id="sl-zoom" type="range" min="0.7" max="4.2" step="0.05" value="1.05" />
+            <output id="val-zoom">1.05</output>
+          </div>
+          <div class="slider-row">
+            <span>フォーカス Y</span>
+            <input id="sl-focusY" type="range" min="0.1" max="0.8" step="0.01" value="0.48" />
+            <output id="val-focusY">0.48</output>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>レイヤーインスペクター（17層）</h3>
+          <div id="layer-list" class="layer-list"></div>
+          <div id="layer-editor" class="layer-editor"></div>
+          <button id="btn-save-rig" class="btn primary">💾 rig.json に保存（動画へ反映）</button>
+        </div>
+      </aside>
+    </div>
+
+    <script type="module" src="./studio-app.js"></script>
+  </body>
+</html>
