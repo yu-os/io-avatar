@@ -1,0 +1,1055 @@
+{
+  "id": "io_v2",
+  "name": "いお v2 (グロッシー・ワンショル)",
+  "version": 2,
+  "canvasWidth": 1530,
+  "canvasHeight": 2720,
+  "baseImage": "base.jpg",
+  "landmarks": {
+    "headCenterX": 0.502,
+    "headCenterY": 0.145,
+    "neckPivotX": 0.502,
+    "neckPivotY": 0.205,
+    "eyeCenterY": 0.144,
+    "mouthCenterX": 0.498,
+    "mouthCenterY": 0.179,
+    "waistY": 0.485
+  },
+  "framing": {
+    "full": {
+      "scale": 1,
+      "focusX": 0.5,
+      "focusY": 0.51
+    },
+    "bust": {
+      "scale": 1.7,
+      "focusX": 0.5,
+      "focusY": 0.29
+    },
+    "corner": {
+      "scale": 1.66,
+      "focusX": 0.5,
+      "focusY": 0.31,
+      "anchorX": 78,
+      "anchorY": 72
+    },
+    "hero": {
+      "scale": 1.3,
+      "focusX": 0.5,
+      "focusY": 0.37,
+      "anchorX": 50,
+      "anchorY": 55
+    }
+  },
+  "imageRects": {
+    "layers/arm_fore_cheer_l.png": [
+      954.77,
+      701.41,
+      182.66,
+      417.19
+    ],
+    "layers/arm_fore_cheer_r.png": [
+      359.51,
+      686.67,
+      182.69,
+      417.91
+    ],
+    "layers/arm_fore_explain_r.png": [
+      214.69,
+      720.32,
+      324.17,
+      383.45
+    ],
+    "layers/arm_fore_peace_l.png": [
+      952.25,
+      664.09,
+      224.99,
+      456.12
+    ],
+    "layers/arm_fore_peace_r.png": [
+      320.3,
+      650.41,
+      224.8,
+      456.13
+    ],
+    "layers/arm_fore_point_r.png": [
+      260.88,
+      721.48,
+      277.36,
+      382.1
+    ],
+    "layers/arm_fore_shock_l.png": [
+      951.56,
+      594.07,
+      243.37,
+      525.83
+    ],
+    "layers/arm_fore_shock_r.png": [
+      302.02,
+      579.38,
+      244.64,
+      526.35
+    ],
+    "layers/arm_fore_wave_r.png": [
+      250.08,
+      664.67,
+      293.83,
+      443.96
+    ],
+    "layers/arm_upper_raised_l.png": [
+      945.3,
+      705.92,
+      141.38,
+      400.16
+    ],
+    "layers/arm_upper_raised_r.png": [
+      418.62,
+      732.75,
+      159.71,
+      355.58
+    ],
+    "layers/brow_l.png": [
+      771.86,
+      325.1,
+      90.18,
+      16.08
+    ],
+    "layers/brow_r.png": [
+      647.67,
+      340.92,
+      68.29,
+      21.09
+    ],
+    "layers/brow_sharp_l.png": [
+      759.2,
+      317.71,
+      88.59,
+      42.98
+    ],
+    "layers/brow_sharp_r.png": [
+      646.08,
+      342.5,
+      79.89,
+      23.99
+    ],
+    "layers/brow_troubled_l.png": [
+      769.48,
+      321.67,
+      92.55,
+      17.14
+    ],
+    "layers/brow_troubled_r.png": [
+      643.45,
+      329.32,
+      72.51,
+      36.39
+    ],
+    "layers/eye_highlight_heart_l.png": [
+      794.27,
+      363.59,
+      44.82,
+      31.9
+    ],
+    "layers/eye_highlight_heart_r.png": [
+      672.19,
+      380.47,
+      44.03,
+      27.95
+    ],
+    "layers/eye_highlight_l.png": [
+      801.91,
+      370.98,
+      33.22,
+      20.57
+    ],
+    "layers/eye_highlight_r.png": [
+      680.62,
+      388.64,
+      32.96,
+      16.61
+    ],
+    "layers/eye_highlight_sparkle_l.png": [
+      795.59,
+      362.01,
+      39.81,
+      33.49
+    ],
+    "layers/eye_highlight_sparkle_r.png": [
+      673.51,
+      378.89,
+      40.34,
+      32.96
+    ],
+    "layers/eye_teary_l.png": [
+      794.79,
+      384.69,
+      60.64,
+      27.95
+    ],
+    "layers/eye_teary_r.png": [
+      665.6,
+      404.2,
+      55.37,
+      33.75
+    ],
+    "layers/eye_white_l.png": [
+      790.05,
+      367.29,
+      63.54,
+      30.59
+    ],
+    "layers/eye_white_r.png": [
+      662.17,
+      384.42,
+      59.59,
+      33.22
+    ],
+    "layers/eyelid_closed_l.png": [
+      786.62,
+      357.53,
+      78.31,
+      37.71
+    ],
+    "layers/eyelid_closed_r.png": [
+      649.78,
+      389.43,
+      75.41,
+      27.69
+    ],
+    "layers/eyelid_half_l.png": [
+      782.93,
+      355.95,
+      89.38,
+      36.39
+    ],
+    "layers/eyelid_half_r.png": [
+      641.87,
+      370.71,
+      83.06,
+      44.03
+    ],
+    "layers/eyelid_open_l.png": [
+      784.25,
+      354.63,
+      93.87,
+      46.14
+    ],
+    "layers/eyelid_open_r.png": [
+      637.65,
+      371.77,
+      86.48,
+      49.04
+    ],
+    "layers/eyelid_smile_l.png": [
+      785.83,
+      363.33,
+      85.96,
+      27.69
+    ],
+    "layers/eyelid_smile_r.png": [
+      643.97,
+      379.15,
+      79.89,
+      32.43
+    ],
+    "layers/eyelid_tight_l.png": [
+      792.42,
+      356.74,
+      66.18,
+      45.88
+    ],
+    "layers/eyelid_tight_r.png": [
+      652.94,
+      379.68,
+      69.61,
+      45.09
+    ],
+    "layers/hair_back.png": [
+      404.2,
+      143.54,
+      746.96,
+      919.23
+    ],
+    "layers/hair_crown.png": [
+      570.24,
+      143.54,
+      380.9,
+      728.78
+    ],
+    "layers/head_base.png": [
+      622.88,
+      184.56,
+      301.9,
+      363.6
+    ],
+    "layers/mouth_a.png": [
+      729.93,
+      464.05,
+      71.46,
+      48.25
+    ],
+    "layers/mouth_big_smile.png": [
+      720.7,
+      461.15,
+      88.33,
+      54.84
+    ],
+    "layers/mouth_cat.png": [
+      733.36,
+      469.85,
+      66.45,
+      17.14
+    ],
+    "layers/mouth_closed.png": [
+      733.36,
+      470.64,
+      66.71,
+      15.29
+    ],
+    "layers/mouth_e.png": [
+      730.46,
+      465.37,
+      71.72,
+      40.08
+    ],
+    "layers/mouth_grin.png": [
+      718.07,
+      458.52,
+      100.2,
+      45.62
+    ],
+    "layers/mouth_i.png": [
+      724.39,
+      467.74,
+      82.79,
+      25.58
+    ],
+    "layers/mouth_jito.png": [
+      736.52,
+      478.55,
+      57.74,
+      18.46
+    ],
+    "layers/mouth_o.png": [
+      738.37,
+      457.72,
+      55.11,
+      59.33
+    ],
+    "layers/mouth_pout.png": [
+      741.53,
+      471.7,
+      47.2,
+      26.89
+    ],
+    "layers/mouth_smile.png": [
+      733.36,
+      470.38,
+      66.71,
+      28.21
+    ],
+    "layers/mouth_smirk.png": [
+      733.36,
+      466.43,
+      71.46,
+      31.64
+    ],
+    "layers/mouth_surprised.png": [
+      728.61,
+      454.3,
+      71.72,
+      67.24
+    ],
+    "layers/mouth_troubled.png": [
+      733.89,
+      476.18,
+      65.39,
+      21.88
+    ],
+    "layers/mouth_u.png": [
+      747.33,
+      466.16,
+      36.65,
+      38.5
+    ],
+    "layers/pupil_l.png": [
+      800.07,
+      362.01,
+      39.55,
+      36.39
+    ],
+    "layers/pupil_r.png": [
+      678.52,
+      379.68,
+      38.23,
+      36.91
+    ],
+    "layers/torso.png": [
+      473.04,
+      460.21,
+      594.58,
+      882.42
+    ]
+  },
+  "layers": [
+    {
+      "id": "hair_back",
+      "label": "後ろ髪（赤インナー）",
+      "file": "layers/hair_back.png",
+      "zIndex": 10,
+      "parent": "head",
+      "deform": "hair_back",
+      "visible": true,
+      "pivotX": 0.495,
+      "pivotY": 0.132,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 2.5,
+      "parallaxY": 2,
+      "meshCols": 12,
+      "meshRows": 18,
+      "physics": {
+        "swayX": 40,
+        "swayY": 14,
+        "stiffness": 36,
+        "damping": 4.1
+      }
+    },
+    {
+      "id": "lower_body",
+      "label": "下半身・デニム短パン・タイツ・ブーツ",
+      "file": "layers/lower_body.png",
+      "zIndex": 20,
+      "parent": "root",
+      "deform": "lower_body",
+      "visible": true,
+      "pivotX": 0.5,
+      "pivotY": 0.96,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "meshCols": 4,
+      "meshRows": 8
+    },
+    {
+      "id": "arm_hand_r",
+      "label": "右手パーツ（通常・考え中）",
+      "file": "layers/hand_r_relaxed.png",
+      "zIndex": 25,
+      "parent": "body",
+      "deform": "arm_sway",
+      "visible": true,
+      "pivotX": 0.353,
+      "pivotY": 0.254,
+      "elbowX": 0.301,
+      "elbowY": 0.397,
+      "wristX": 0.28,
+      "wristY": 0.504,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "rotateGain": 2.2,
+      "meshCols": 8,
+      "meshRows": 10,
+      "variants": {
+        "base": "layers/hand_r_relaxed.png",
+        "think": "layers/hand_r_think.png"
+      }
+    },
+    {
+      "id": "arm_right",
+      "label": "右腕袖（通常・考え中）",
+      "file": "layers/arm_right.png",
+      "zIndex": 25,
+      "parent": "body",
+      "deform": "arm_sway",
+      "visible": true,
+      "pivotX": 0.353,
+      "pivotY": 0.254,
+      "elbowX": 0.301,
+      "elbowY": 0.397,
+      "wristX": 0.28,
+      "wristY": 0.504,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "rotateGain": 2.2,
+      "meshCols": 8,
+      "meshRows": 10,
+      "variants": {
+        "base": "layers/arm_right.png",
+        "think": "layers/arm_right_think.png"
+      }
+    },
+    {
+      "id": "arm_hand_l",
+      "label": "左手パーツ（通常・解説・考え中・指差し）",
+      "file": "layers/hand_l_relaxed.png",
+      "zIndex": 26,
+      "parent": "body",
+      "deform": "arm_sway",
+      "visible": true,
+      "pivotX": 0.627,
+      "pivotY": 0.25,
+      "elbowX": 0.68,
+      "elbowY": 0.397,
+      "wristX": 0.683,
+      "wristY": 0.511,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "rotateGain": 2.2,
+      "meshCols": 8,
+      "meshRows": 10,
+      "variants": {
+        "base": "layers/hand_l_relaxed.png",
+        "explain": "layers/hand_l_explain.png",
+        "think": "layers/hand_l_think.png",
+        "point": "layers/hand_l_point_side.png"
+      }
+    },
+    {
+      "id": "arm_left",
+      "label": "左腕袖（通常・解説・考え中・指差し）",
+      "file": "layers/arm_left.png",
+      "zIndex": 26,
+      "parent": "body",
+      "deform": "arm_sway",
+      "visible": true,
+      "pivotX": 0.627,
+      "pivotY": 0.25,
+      "elbowX": 0.68,
+      "elbowY": 0.397,
+      "wristX": 0.683,
+      "wristY": 0.511,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "rotateGain": 2.2,
+      "meshCols": 8,
+      "meshRows": 10,
+      "variants": {
+        "base": "layers/arm_left.png",
+        "explain": "layers/arm_left_explain.png",
+        "think": "layers/arm_left_think.png",
+        "point": "layers/arm_left_point.png"
+      }
+    },
+    {
+      "id": "arm_pair",
+      "label": "両腕一体（腕組み・お願い・お辞儀）",
+      "file": "layers/arm_pair_crossed.png",
+      "zIndex": 36,
+      "parent": "body",
+      "deform": "arm_pair",
+      "visible": true,
+      "pivotX": 0.498,
+      "pivotY": 0.485,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "meshCols": 8,
+      "meshRows": 10,
+      "variants": {
+        "crossed": "layers/arm_pair_crossed.png",
+        "pray": "layers/arm_pair_pray.png",
+        "bow": "layers/arm_pair_bow.png"
+      }
+    },
+    {
+      "id": "torso",
+      "label": "上半身・ワンショルスウェット胴体",
+      "file": "layers/torso.png",
+      "zIndex": 30,
+      "parent": "body",
+      "deform": "torso_breath",
+      "visible": true,
+      "pivotX": 0.498,
+      "pivotY": 0.485,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "meshCols": 8,
+      "meshRows": 14
+    },
+    {
+      "id": "head_base",
+      "label": "頭部・顔ベース（顎ライン）",
+      "file": "layers/head_base.png",
+      "zIndex": 40,
+      "parent": "head",
+      "deform": "head_25d",
+      "visible": true,
+      "pivotX": 0.494,
+      "pivotY": 0.145,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 1.5,
+      "parallaxY": 1.5,
+      "meshCols": 14,
+      "meshRows": 16
+    },
+    {
+      "id": "eye_white_r",
+      "label": "右白目（画面左）",
+      "file": "layers/eye_white_r.png",
+      "zIndex": 50,
+      "parent": "eyeR",
+      "deform": "rigid",
+      "visible": true,
+      "pivotX": 0.455,
+      "pivotY": 0.147,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 9,
+      "parallaxY": 6,
+      "meshCols": 2,
+      "meshRows": 2
+    },
+    {
+      "id": "eye_white_l",
+      "label": "左白目（画面右）",
+      "file": "layers/eye_white_l.png",
+      "zIndex": 51,
+      "parent": "eyeL",
+      "deform": "rigid",
+      "visible": true,
+      "pivotX": 0.535,
+      "pivotY": 0.141,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 9,
+      "parallaxY": 6,
+      "meshCols": 2,
+      "meshRows": 2
+    },
+    {
+      "id": "pupil_r",
+      "label": "右瞳（画面左・視線追従）",
+      "file": "layers/pupil_r.png",
+      "zIndex": 55,
+      "parent": "eyeR",
+      "deform": "pupil",
+      "clipMaskId": "eye_white_r",
+      "visible": true,
+      "pivotX": 0.455,
+      "pivotY": 0.147,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 11,
+      "parallaxY": 7,
+      "meshCols": 2,
+      "meshRows": 2
+    },
+    {
+      "id": "pupil_l",
+      "label": "左瞳（画面右・視線追従）",
+      "file": "layers/pupil_l.png",
+      "zIndex": 56,
+      "parent": "eyeL",
+      "deform": "pupil",
+      "clipMaskId": "eye_white_l",
+      "visible": true,
+      "pivotX": 0.535,
+      "pivotY": 0.141,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 11,
+      "parallaxY": 7,
+      "meshCols": 2,
+      "meshRows": 2
+    },
+    {
+      "id": "eye_highlight_r",
+      "label": "右瞳ハイライト（ぷるぷる揺れ）",
+      "file": "layers/eye_highlight_r.png",
+      "zIndex": 57,
+      "parent": "eyeR",
+      "deform": "eye_highlight",
+      "clipMaskId": "eye_white_r",
+      "visible": true,
+      "pivotX": 0.455,
+      "pivotY": 0.147,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 12,
+      "parallaxY": 8,
+      "meshCols": 2,
+      "meshRows": 2,
+      "variants": {
+        "base": "layers/eye_highlight_r.png",
+        "sparkle": "layers/eye_highlight_sparkle_r.png",
+        "heart": "layers/eye_highlight_heart_r.png"
+      }
+    },
+    {
+      "id": "eye_highlight_l",
+      "label": "左瞳ハイライト（ぷるぷる揺れ）",
+      "file": "layers/eye_highlight_l.png",
+      "zIndex": 58,
+      "parent": "eyeL",
+      "deform": "eye_highlight",
+      "clipMaskId": "eye_white_l",
+      "visible": true,
+      "pivotX": 0.535,
+      "pivotY": 0.141,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 12,
+      "parallaxY": 8,
+      "meshCols": 2,
+      "meshRows": 2,
+      "variants": {
+        "base": "layers/eye_highlight_l.png",
+        "sparkle": "layers/eye_highlight_sparkle_l.png",
+        "heart": "layers/eye_highlight_heart_l.png"
+      }
+    },
+    {
+      "id": "eyelid_r",
+      "label": "右まぶた・まつ毛（画面左）",
+      "file": "layers/eyelid_open_r.png",
+      "zIndex": 60,
+      "parent": "eyeR",
+      "deform": "eyelid",
+      "visible": true,
+      "pivotX": 0.455,
+      "pivotY": 0.147,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 10,
+      "parallaxY": 6,
+      "meshCols": 3,
+      "meshRows": 2,
+      "variants": {
+        "open": "layers/eyelid_open_r.png",
+        "half": "layers/eyelid_half_r.png",
+        "closed": "layers/eyelid_closed_r.png",
+        "smile": "layers/eyelid_smile_r.png",
+        "tight": "layers/eyelid_tight_r.png"
+      }
+    },
+    {
+      "id": "eyelid_l",
+      "label": "左まぶた・まつ毛（画面右）",
+      "file": "layers/eyelid_open_l.png",
+      "zIndex": 61,
+      "parent": "eyeL",
+      "deform": "eyelid",
+      "visible": true,
+      "pivotX": 0.535,
+      "pivotY": 0.141,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 10,
+      "parallaxY": 6,
+      "meshCols": 3,
+      "meshRows": 2,
+      "variants": {
+        "open": "layers/eyelid_open_l.png",
+        "half": "layers/eyelid_half_l.png",
+        "closed": "layers/eyelid_closed_l.png",
+        "smile": "layers/eyelid_smile_l.png",
+        "tight": "layers/eyelid_tight_l.png"
+      }
+    },
+    {
+      "id": "eye_teary_r",
+      "label": "右うるうる涙・下まぶた艶（画面左）",
+      "file": "layers/eye_teary_r.png",
+      "zIndex": 62,
+      "parent": "eyeR",
+      "deform": "eye_fx",
+      "visible": true,
+      "pivotX": 0.455,
+      "pivotY": 0.147,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 10,
+      "parallaxY": 6,
+      "meshCols": 2,
+      "meshRows": 2
+    },
+    {
+      "id": "eye_teary_l",
+      "label": "左うるうる涙・下まぶた艶（画面右）",
+      "file": "layers/eye_teary_l.png",
+      "zIndex": 63,
+      "parent": "eyeL",
+      "deform": "eye_fx",
+      "visible": true,
+      "pivotX": 0.535,
+      "pivotY": 0.141,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 10,
+      "parallaxY": 6,
+      "meshCols": 2,
+      "meshRows": 2
+    },
+    {
+      "id": "brow_r",
+      "label": "右眉（画面左）",
+      "file": "layers/brow_r.png",
+      "zIndex": 65,
+      "parent": "head",
+      "deform": "brow",
+      "visible": true,
+      "pivotX": 0.448,
+      "pivotY": 0.13,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 11,
+      "parallaxY": 7,
+      "meshCols": 2,
+      "meshRows": 2,
+      "variants": {
+        "neutral": "layers/brow_r.png",
+        "troubled": "layers/brow_troubled_r.png",
+        "sharp": "layers/brow_sharp_r.png"
+      }
+    },
+    {
+      "id": "brow_l",
+      "label": "左眉（画面右）",
+      "file": "layers/brow_l.png",
+      "zIndex": 66,
+      "parent": "head",
+      "deform": "brow",
+      "visible": true,
+      "pivotX": 0.532,
+      "pivotY": 0.125,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 11,
+      "parallaxY": 7,
+      "meshCols": 2,
+      "meshRows": 2,
+      "variants": {
+        "neutral": "layers/brow_l.png",
+        "troubled": "layers/brow_troubled_l.png",
+        "sharp": "layers/brow_sharp_l.png"
+      }
+    },
+    {
+      "id": "mouth",
+      "label": "口（あいうえお音素連動）",
+      "file": "layers/mouth_closed.png",
+      "zIndex": 70,
+      "parent": "head",
+      "deform": "mouth",
+      "visible": true,
+      "pivotX": 0.498,
+      "pivotY": 0.179,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 10,
+      "parallaxY": 7,
+      "meshCols": 2,
+      "meshRows": 2,
+      "variants": {
+        "closed": "layers/mouth_closed.png",
+        "smile": "layers/mouth_smile.png",
+        "big_smile": "layers/mouth_big_smile.png",
+        "cat": "layers/mouth_cat.png",
+        "pout": "layers/mouth_pout.png",
+        "jito": "layers/mouth_jito.png",
+        "troubled": "layers/mouth_troubled.png",
+        "smirk": "layers/mouth_smirk.png",
+        "grin": "layers/mouth_grin.png",
+        "a": "layers/mouth_a.png",
+        "i": "layers/mouth_i.png",
+        "u": "layers/mouth_u.png",
+        "e": "layers/mouth_e.png",
+        "o": "layers/mouth_o.png",
+        "surprised": "layers/mouth_surprised.png"
+      }
+    },
+    {
+      "id": "hair_crown",
+      "label": "前髪・頭頂・サイド一体（切れ目なし2K）",
+      "file": "layers/hair_crown.png",
+      "zIndex": 82,
+      "parent": "head",
+      "deform": "hair_pendulum",
+      "visible": true,
+      "pivotX": 0.495,
+      "pivotY": 0.132,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 2.5,
+      "parallaxY": 2,
+      "meshCols": 12,
+      "meshRows": 18,
+      "physics": {
+        "swayX": 34,
+        "swayY": 12,
+        "stiffness": 42,
+        "damping": 4.5,
+        "phaseLag": 0.45
+      }
+    },
+    {
+      "id": "arm_upper_r",
+      "label": "上げ右二の腕（画面左）",
+      "file": "layers/arm_upper_raised_r.png",
+      "zIndex": 24,
+      "parent": "body",
+      "deform": "arm_upper",
+      "visible": true,
+      "pivotX": 0.337,
+      "pivotY": 0.282,
+      "elbowX": 0.312,
+      "elbowY": 0.384,
+      "wristX": 0.242,
+      "wristY": 0.284,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "rotateGain": 0.8,
+      "meshCols": 6,
+      "meshRows": 8
+    },
+    {
+      "id": "arm_upper_l",
+      "label": "上げ左二の腕（画面右）",
+      "file": "layers/arm_upper_raised_l.png",
+      "zIndex": 25,
+      "parent": "body",
+      "deform": "arm_upper",
+      "visible": true,
+      "pivotX": 0.642,
+      "pivotY": 0.252,
+      "elbowX": 0.668,
+      "elbowY": 0.387,
+      "wristX": 0.752,
+      "wristY": 0.29,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "rotateGain": 0.8,
+      "meshCols": 6,
+      "meshRows": 8
+    },
+    {
+      "id": "arm_fore_r",
+      "label": "右前腕＋手一体（上げ腕6種）",
+      "file": "layers/arm_fore_wave_r.png",
+      "zIndex": 31.5,
+      "parent": "body",
+      "deform": "arm_fore",
+      "visible": true,
+      "pivotX": 0.337,
+      "pivotY": 0.282,
+      "elbowX": 0.3105,
+      "elbowY": 0.3787,
+      "wristX": 0.242,
+      "wristY": 0.284,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "rotateGain": 0.8,
+      "meshCols": 10,
+      "meshRows": 18,
+      "variants": {
+        "wave": "layers/arm_fore_wave_r.png",
+        "explain": "layers/arm_fore_explain_r.png",
+        "cheer": "layers/arm_fore_cheer_r.png",
+        "point": "layers/arm_fore_point_r.png",
+        "peace": "layers/arm_fore_peace_r.png",
+        "shock": "layers/arm_fore_shock_r.png"
+      }
+    },
+    {
+      "id": "arm_fore_l",
+      "label": "左前腕＋手一体（上げ腕3種）",
+      "file": "layers/arm_fore_cheer_l.png",
+      "zIndex": 32,
+      "parent": "body",
+      "deform": "arm_fore",
+      "visible": true,
+      "pivotX": 0.642,
+      "pivotY": 0.252,
+      "elbowX": 0.668,
+      "elbowY": 0.3838,
+      "wristX": 0.752,
+      "wristY": 0.29,
+      "offsetX": 0,
+      "offsetY": 0,
+      "scaleX": 1,
+      "scaleY": 1,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "rotateGain": 0.8,
+      "meshCols": 10,
+      "meshRows": 18,
+      "variants": {
+        "cheer": "layers/arm_fore_cheer_l.png",
+        "peace": "layers/arm_fore_peace_l.png",
+        "shock": "layers/arm_fore_shock_l.png"
+      }
+    }
+  ]
+}
